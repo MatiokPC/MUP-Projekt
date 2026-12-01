@@ -15,7 +15,6 @@ jobs:
 
       - name: Instalacja systemowych zależności (LaTeX dla Quarto / PDF)
         run: |
-          sudo apt-get update
           sudo apt-get install -y texlive-xetex texlive-lang-european pandoc
           sudo apt-get install -y librsvg2-bin
 
