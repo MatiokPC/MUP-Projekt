@@ -24,21 +24,21 @@ jobs:
       - name: Instalacja zależności Pythona
         run: |
           python -m pip install --upgrade pip
-          pip install numpy numba matplotlib nbconvert jupyter
+          pip install numpy numba matplotlib nbclient nbconvert jupyter
           # Jeśli paczka PyMPDATA jest dostępna w repozytorium lub pip:
           # pip install PyMPDATA open-atmos-jupyter-utils
 
-      - name: Uruchomienie notatnika / konwersja do skryptu Python
-        run: |
-          # Konwersja notebooka do skryptu python i jego wykonanie
-          jupyter nbconvert --to script *.ipynb
-          # Znajdź wygenerowany plik .py i uruchom go (lub zamień na nazwę swojego pliku)
-          python *.py
+#      - name: Uruchomienie notatnika / konwersja do skryptu Python
+#        run: |
+#          # Konwersja notebooka do skryptu python i jego wykonanie
+#          jupyter nbconvert --to script *.ipynb
+#          # Znajdź wygenerowany plik .py i uruchom go (lub zamień na nazwę swojego pliku)
+#          python *.py
 
       - name: Renderowanie raportu PDF za pomocą Quarto
         run: |
           # Jeśli plik ma rozszerzenie .qmd lub jest eksportowany z notebooka:
-          quarto render SWE_dyfrakcja.ipynb
+          quarto render SWE_dyfrakcja.ipynb --execute
 
       - name: Zapisanie wygenerowanych wykresów i PDF-a jako artefaktów
         uses: actions/upload-artifact@v7
