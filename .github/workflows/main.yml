@@ -24,9 +24,7 @@ jobs:
       - name: Instalacja zależności Pythona
         run: |
           python -m pip install --upgrade pip
-          pip install numpy numba matplotlib nbclient nbconvert jupyter
-          # Jeśli paczka PyMPDATA jest dostępna w repozytorium lub pip:
-          # pip install PyMPDATA open-atmos-jupyter-utils
+          pip install numpy numba matplotlib nbclient nbconvert jupyter PyMPDATA open-atmos-jupyter-utils
 
 #      - name: Uruchomienie notatnika / konwersja do skryptu Python
 #        run: |
